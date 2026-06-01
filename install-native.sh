@@ -1,6 +1,16 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+# ── 28allday FORK — `native-frozen` branch ──────────────────────────────────
+# Upstream omacom-io/omaterm dropped the native install path (commit f8cff878,
+# 2026-06-01) and went Docker-only. This frozen branch preserves the last good
+# native installer so the `omalocal` ISO builder can keep installing OMATERM
+# natively on the host. The internal checkout (setup_git_checkout) points at
+# THIS fork + branch, not upstream master, so the package lists/configs it
+# clones match this script. The AI agents are still pulled live from mise, so
+# they stay current. (omadots, line ~103, is still fetched from upstream master.)
+# ─────────────────────────────────────────────────────────────────────────────
+
 section() {
   echo -e "\n==> $1"
 }
@@ -61,8 +71,8 @@ setup_git_checkout() {
 
   sudo pacman -Syu --needed --noconfirm git
 
-  repo="https://github.com/omacom-io/omaterm.git"
-  omaterm_ref="${OMATERM_REF:-master}"
+  repo="https://github.com/28allday/omaterm.git"
+  omaterm_ref="${OMATERM_REF:-native-frozen}"
   INSTALLER_DIR="$(mktemp -d)"
   trap 'rm -rf "$INSTALLER_DIR"' EXIT
 
