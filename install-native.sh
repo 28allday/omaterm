@@ -8,7 +8,7 @@ set -euo pipefail
 # natively on the host. The internal checkout (setup_git_checkout) points at
 # THIS fork + branch, not upstream master, so the package lists/configs it
 # clones match this script. The AI agents are still pulled live from mise, so
-# they stay current. (omadots, line ~103, is still fetched from upstream master.)
+# they stay current. (omadots is also pinned: 28allday/omadots native-frozen.)
 # ─────────────────────────────────────────────────────────────────────────────
 
 section() {
@@ -110,7 +110,7 @@ reboot_if_kernel_upgraded() {
 }
 
 install_omadots() {
-  curl -fsSL https://raw.githubusercontent.com/omacom-io/omadots/refs/heads/master/install.sh | bash
+  curl -fsSL https://raw.githubusercontent.com/28allday/omadots/native-frozen/install.sh | bash
 }
 
 install_configs() {
